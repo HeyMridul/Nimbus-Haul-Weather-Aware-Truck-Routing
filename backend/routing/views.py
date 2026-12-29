@@ -20,6 +20,17 @@ def _error(message: str, http_status=status.HTTP_400_BAD_REQUEST, extra=None):
         payload.update(extra)
     return Response(payload, status=http_status)
 
+@api_view(["GET", "HEAD"])
+def root_view(request):
+    return Response(
+        {
+            "name": "Nimbus Haul API",
+            "ok": True,
+            "health": "/api/health",
+            "geocode": "/api/geocode?q=",
+            "plan_route": "POST /api/plan-route",
+        }
+    )
 
 @api_view(["GET"])
 def geocode_view(request):
