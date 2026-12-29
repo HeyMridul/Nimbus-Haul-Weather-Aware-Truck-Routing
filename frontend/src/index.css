@@ -1,0 +1,194 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  min-height: 100%;
+  min-height: 100dvh;
+}
+
+@media (min-width: 1280px) {
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    overflow: hidden;
+  }
+}
+
+body {
+  color: #1a1033;
+  background:
+    radial-gradient(circle at 12% 8%, #fef08a 0 140px, transparent 141px),
+    radial-gradient(circle at 88% 4%, #fda4af 0 110px, transparent 111px),
+    radial-gradient(circle at 80% 90%, #86efac 0 180px, transparent 181px),
+    linear-gradient(180deg, #7dd3fc 0%, #bae6fd 42%, #bbf7d0 100%);
+  overflow-x: hidden;
+}
+
+.maplibregl-map {
+  font-family: inherit;
+  border-radius: 1.5rem;
+}
+
+.maplibregl-popup-content {
+  background: #fff7ed;
+  color: #1a1033;
+  border: 3px solid #1a1033;
+  border-radius: 16px;
+  box-shadow: 0 5px 0 #1a1033;
+  font-family: Nunito, sans-serif;
+}
+
+.maplibregl-popup-tip {
+  border-top-color: #1a1033 !important;
+}
+
+.maplibregl-ctrl-group {
+  border: 3px solid #1a1033 !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+input[type="range"] {
+  accent-color: #fb7185;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 10px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: #1a1033;
+  border-radius: 999px;
+}
+
+.scene-3d {
+  perspective: 1400px;
+  perspective-origin: 30% 20%;
+}
+
+.tilt-panel {
+  transform: rotateY(9deg) rotateX(4deg) translateZ(18px);
+  transform-style: preserve-3d;
+}
+
+.tilt-map {
+  transform: rotateX(7deg) rotateY(-4deg) translateZ(12px);
+  transform-style: preserve-3d;
+}
+
+.comic-card {
+  border-radius: 1.5rem;
+  border: 3px solid #1a1033;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 0 0 #1a1033;
+}
+
+.truck-rig {
+  width: 64px;
+  height: 36px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+}
+
+.truck-rig .cab,
+.truck-rig .bed,
+.truck-rig .wheel {
+  position: absolute;
+  border: 3px solid #1a1033;
+  transform-style: preserve-3d;
+}
+
+.truck-rig .cab {
+  width: 22px;
+  height: 22px;
+  left: 36px;
+  top: 4px;
+  background: #38bdf8;
+  border-radius: 8px 10px 6px 6px;
+  box-shadow: 6px 0 0 #0284c7 inset;
+}
+
+.truck-rig .window {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  width: 10px;
+  height: 10px;
+  background: #e0f2fe;
+  border: 2px solid #1a1033;
+  border-radius: 3px;
+}
+
+.truck-rig .bed {
+  width: 38px;
+  height: 20px;
+  left: 0;
+  top: 8px;
+  background: #fb7185;
+  border-radius: 8px;
+  box-shadow: 0 -6px 0 #f43f5e inset;
+}
+
+.truck-rig .wheel {
+  width: 12px;
+  height: 12px;
+  bottom: -4px;
+  background: #1a1033;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 3px #fde047;
+}
+
+.truck-rig .wheel.a {
+  left: 8px;
+}
+.truck-rig .wheel.b {
+  left: 24px;
+}
+.truck-rig .wheel.c {
+  left: 46px;
+}
+
+.bounce-truck {
+  animation: truck-bob 0.7s ease-in-out infinite;
+}
+
+@keyframes truck-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.cloud {
+  animation: drift 18s linear infinite;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-20px);
+  }
+  to {
+    transform: translateX(20px);
+  }
+}
+
+@media (max-width: 1279px) {
+  .tilt-panel,
+  .tilt-map {
+    transform: none;
+  }
+}
+
+input,
+button,
+select,
+textarea {
+  max-width: 100%;
+}
